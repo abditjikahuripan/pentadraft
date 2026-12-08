@@ -129,8 +129,9 @@ numbers in [`CALIBRATION.md`](./CALIBRATION.md):
   62.38 mean), which is the skill signal the game rewards.
 
 No weight changes were made from this run — v1 weights stay as-is.
-Two hero display names were renamed for originality (Vex → Ryn,
-Milo → Wren); no role or trait changed.
+Three hero display names were renamed for originality (Vex → Ryn,
+Milo → Wren, plus one further rename in Dec 2026 for the same reason);
+no role or trait changed.
 
 ## Still to do before submission
 

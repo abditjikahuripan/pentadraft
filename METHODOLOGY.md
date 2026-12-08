@@ -65,7 +65,7 @@ dependencies of any kind.
 
 | Role | Heroes | Role counters |
 |---|---|---|
-| Vanguard | Kael Ironwall · Bruna Stoneheart · Durn the Bulwark | Warden |
+| Vanguard | Korr Ironwall · Bruna Stoneheart · Durn the Bulwark | Warden |
 | Striker | Ryn Quickblade · Zara Emberfang · Kito Nightarrow | Weaver |
 | Weaver | Lyra Moonweave · Sable Hexbinder · Wren Brightmend | Vanguard |
 | Warden | Orin Gatekeeper · Tessa Stormward · Fenris Frosthold | Striker |
@@ -132,7 +132,7 @@ as the player — it has no hidden information and no model calls:
 - **Ban.** The AI bans a hero with the highest synergy potential
   against the pool (`banValue` in `src/engine/ai.ts`): the number of
   traits that hero shares with the other heroes still available.
-  With the full 12-hero pool the values are Wren 6; Kael, Bruna,
+  With the full 12-hero pool the values are Wren 6; Korr, Bruna,
   Durn, Lyra, Orin, Fenris 5; Kito, Sable 4; Ryn, Tessa 3; Zara 2.
   The AI bans among the heroes within 1 point of the best
   (`BAN_JITTER_WINDOW = 1`), chosen with the seeded RNG — so the ban
@@ -179,8 +179,9 @@ the same code path as the live game, minus the human — with seeds
 1–10,000. Generated 8 December 2026; re-run the same day after the
 ban-heuristic fix (see "What the calibration changed" below). Full
 tables: [`CALIBRATION.md`](./CALIBRATION.md). Scoring formula and
-hero roles/traits unchanged (v1 weights); two hero display names
-renamed (Vex → Ryn, Milo → Wren).
+hero roles/traits unchanged (v1 weights); three hero display names
+renamed for originality (Vex → Ryn, Milo → Wren, plus one further
+rename in Dec 2026 for the same reason).
 
 ### Batch A — Greedy vs greedy (both sides use the AI drafter)
 
@@ -232,7 +233,8 @@ heroes — but the conclusions are unchanged: the duel is balanced
 when both sides draft well, the AI is a credible opponent, and
 drafting skill is rewarded. **No scoring weight was changed** — the
 v1 weights stay as-is — and no hero's role or traits changed; only
-two display names were renamed (Vex → Ryn, Milo → Wren). If weights
+three display names were renamed for originality (Vex → Ryn, Milo → Wren,
+plus one further rename in Dec 2026 for the same reason). If weights
 ever change, the calibration is re-run and the new numbers are
 recorded here — weights are never tuned from a single duel or tuned
 silently.

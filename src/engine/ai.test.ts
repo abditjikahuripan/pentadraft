@@ -14,12 +14,12 @@ import { getHero } from '../shared/heroes';
 
 describe('choosePick', () => {
   it('is deterministic for the same state and seed', () => {
-    const d = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
+    const d = banHero(banHero(createDraft(), 'korr')!, 'ryn')!;
     expect(choosePick(d, 'me', mulberry32(7))).toBe(choosePick(d, 'me', mulberry32(7)));
   });
 
   it('only picks heroes still in the pool', () => {
-    let d = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
+    let d = banHero(banHero(createDraft(), 'korr')!, 'ryn')!;
     const rand = mulberry32(11);
     for (let i = 0; i < 5; i++) {
       const pick = choosePick(d, 'me', rand);
@@ -36,7 +36,7 @@ describe('choosePick', () => {
   });
 
   it('picks within the jitter window of the best available value', () => {
-    const d = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
+    const d = banHero(banHero(createDraft(), 'korr')!, 'ryn')!;
     const rand = mulberry32(3);
     const pick = choosePick(d, 'me', rand)!;
     const values = d.pool.map((id) => evaluatePick(d, 'me', id));
@@ -45,7 +45,7 @@ describe('choosePick', () => {
   });
 
   it('never picks a hero the opponent already took', () => {
-    let d = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
+    let d = banHero(banHero(createDraft(), 'korr')!, 'ryn')!;
     d = pickHero(d, 'opponent', 'bruna')!;
     const rand = mulberry32(5);
     for (let i = 0; i < 20; i++) {
@@ -64,19 +64,19 @@ describe('chooseBan', () => {
   });
 
   it('returns null outside the ban phase', () => {
-    const d = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
+    const d = banHero(banHero(createDraft(), 'korr')!, 'ryn')!;
     expect(d.phase).toBe('pick');
     expect(chooseBan(d, 'opponent', mulberry32(1))).toBeNull();
   });
 
   it('banValue ranks heroes by synergy potential (exact values)', () => {
     const d = createDraft();
-    // Wren shares Rally with Kael/Durn/Lyra (3) and Warding with
+    // Wren shares Rally with Korr/Durn/Lyra (3) and Warding with
     // Bruna/Orin/Fenris (3): 6. Zara shares Swift with Ryn (1) and
-    // Surge with Tessa (1): 2. Kael shares Fortify with Bruna/Orin
+    // Surge with Tessa (1): 2. Korr shares Fortify with Bruna/Orin
     // (2) and Rally with Durn/Lyra/Wren (3): 5.
     expect(banValue(d, 'wren')).toBe(6);
-    expect(banValue(d, 'kael')).toBe(5);
+    expect(banValue(d, 'korr')).toBe(5);
     expect(banValue(d, 'kito')).toBe(4);
     expect(banValue(d, 'ryn')).toBe(3);
     expect(banValue(d, 'zara')).toBe(2);

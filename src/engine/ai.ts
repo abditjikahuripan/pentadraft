@@ -69,7 +69,7 @@ export const BAN_JITTER_WINDOW = 1;
  * flexible building block of a good draft — it fits into many
  * high-synergy teams — so denying it hurts the opponent the most.
  *
- * With the full 12-hero pool the values are: Wren 6; Kael, Bruna,
+ * With the full 12-hero pool the values are: Wren 6; Korr, Bruna,
  * Durn, Lyra, Orin, Fenris 5; Kito, Sable 4; Ryn, Tessa 3; Zara 2.
  * (The average per other hero would rank identically, because the
  * pool size is fixed at ban time, so the integer total is used

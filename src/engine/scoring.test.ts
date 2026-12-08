@@ -7,9 +7,9 @@
  * average of seeded random drafts.
  *
  * Fixtures (hand-computed, see comments):
- * - STRONG: kael, bruna, lyra, ryn, orin — 4 roles, shared traits
+ * - STRONG: korr, bruna, lyra, ryn, orin — 4 roles, shared traits
  *   (Fortify/Rally/Warding chains), synergy 30, balance 45.
- * - WEAK: kael, bruna, ryn, zara, kito — only 2 roles, 3 Strikers,
+ * - WEAK: korr, bruna, ryn, zara, kito — only 2 roles, 3 Strikers,
  *   synergy 18, balance 20, duplicate penalty −8.
  * - OPPONENT (fixed for both): durn, sable, wren, tessa, fenris.
  *   Counter vs this opponent is 0 for both teams, so the comparison
@@ -22,8 +22,8 @@ import { HEROES, getHero } from '../shared/heroes';
 import { scoreDraft, describeScore, countRoles } from './scoring';
 import { seededShuffle } from './draft';
 
-const strong = ['kael', 'bruna', 'lyra', 'ryn', 'orin'].map(getHero);
-const weak = ['kael', 'bruna', 'ryn', 'zara', 'kito'].map(getHero);
+const strong = ['korr', 'bruna', 'lyra', 'ryn', 'orin'].map(getHero);
+const weak = ['korr', 'bruna', 'ryn', 'zara', 'kito'].map(getHero);
 const opponent = ['durn', 'sable', 'wren', 'tessa', 'fenris'].map(getHero);
 
 describe('scoreDraft', () => {

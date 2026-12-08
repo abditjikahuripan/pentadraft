@@ -60,8 +60,8 @@ export function roleCounters(a: Role, b: Role): boolean {
 export const HEROES: readonly Hero[] = [
   // ---- Vanguard (frontline) ----
   {
-    id: 'kael',
-    name: 'Kael Ironwall',
+    id: 'korr',
+    name: 'Korr Ironwall',
     role: 'Vanguard',
     traits: ['Fortify', 'Rally'],
     blurb: 'Holds the line so the team can breathe.',

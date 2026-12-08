@@ -22,7 +22,7 @@ const CREAM = '#F2EAD9';
  */
 function Glyph({ id }: { id: string }): JSX.Element {
   switch (id) {
-    case 'kael': // tower with battlements
+    case 'korr': // tower with battlements
       return <path d="M12 44 V20 h5 V14 h4 V20 h6 V14 h4 V20 h5 V44 Z" fill={CREAM} />;
     case 'bruna': // mountain peaks
       return <polygon points="6,44 20,16 27,30 33,12 42,44" fill={CREAM} />;

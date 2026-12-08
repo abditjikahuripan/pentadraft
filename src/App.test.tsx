@@ -30,7 +30,7 @@ function advance(ms: number) {
 function startDuelAndBan() {
   fireEvent.click(screen.getByTestId('start-duel'));
   expect(screen.getByText('Ban one hero')).toBeInTheDocument();
-  fireEvent.click(screen.getByTestId('hero-kael'));
+  fireEvent.click(screen.getByTestId('hero-korr'));
   advance(800); // AI ban fires (700 ms)
   advance(1000); // duel starts (900 ms after the AI ban)
   expect(screen.getByText(/Your pick 1 of 5/)).toBeInTheDocument();

@@ -114,7 +114,7 @@ thoroughness/many-options rule, the fallback plans are:
   (25 Dec–4 Jan).
 
 ## Real-browser verification — 2026-12-08 17:10–17:12 WIB (CLOSED)
-Live site https://abditjikahuripan.github.io/pentadraft/ playtested end-to-end in cloud browser. Full duel played: ban Kael Ironwall (AI banned Bruna Stoneheart), 5 alternating picks, timer 1:30 → 1:24 confirmed, live score 13 vs 17 mid-draft, result YOU WIN 42–40 (seed #1428320179) with transparent breakdown both sides. Leaderboard save/clear/play-again all work. Test data cleaned (leaderboard cleared). No functional bugs. Minor notes (non-blocking): "Clear leaderboard" has no confirm dialog; "Play again" goes straight to ban phase, skipping title screen.
+Live site https://abditjikahuripan.github.io/pentadraft/ playtested end-to-end in cloud browser. Full duel played: ban Korr Ironwall (AI banned Bruna Stoneheart), 5 alternating picks, timer 1:30 → 1:24 confirmed, live score 13 vs 17 mid-draft, result YOU WIN 42–40 (seed #1428320179) with transparent breakdown both sides. Leaderboard save/clear/play-again all work. Test data cleaned (leaderboard cleared). No functional bugs. Minor notes (non-blocking): "Clear leaderboard" has no confirm dialog; "Play again" goes straight to ban phase, skipping title screen.
 
 ## Playtest fixes + 10,000-duel calibration — 2026-12-08 ~20:15 WIB
 
@@ -236,3 +236,20 @@ fixed the same evening:
   4 duel + 5 leaderboard + 4 UI flow + 3 leaderboard-table + 1 calibration).
 - `npm run typecheck` — clean. `npm run lint` — **0 warnings, 0 errors**.
 - `npm run build` — clean.
+
+### Roster originality re-check (8 Dec 2026, VM)
+
+- One more hero renamed to **Korr Ironwall** (`korr`): its previous
+  name was judged too close to LoL champions Kayle and Kayn (same
+  4-letter `Ka--` pattern the audit had flagged for the earlier
+  renames). The first replacement candidate was checked against the
+  full 173-champion Data Dragon list (v16.23.1) and rejected — it is
+  exactly one edit from Kayn. "Korr" is ≥3 edits from every LoL
+  champion and has no VALORANT agent collision. Role, traits, art,
+  and scoring unchanged — a mechanics-neutral rename.
+- Calibration re-run after the rename produced identical numbers
+  (Batch A 53.9% player wins, Batch B AI 57.3%), so `CALIBRATION.md`
+  is untouched — the test only rewrites it when numbers change.
+- Re-verified: `npm test` — **43/43 pass**; `npm run typecheck` —
+  clean; `npm run lint` — **0 warnings, 0 errors**; `npm run build` —
+  clean (240.23 kB / 75.34 kB gzip, unchanged).
