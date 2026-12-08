@@ -137,7 +137,7 @@ Junie only.
 | Junie working rules (7 hard rules) | `.junie/guidelines.md` |
 | Junie work log (reconstructed — see its header for limits) | `.junie/WORKLOG.md` |
 | Per-tool usage, incl. Air status | `TOOLING.md` |
-| Commit history (scaffold → playable → rename → calibration → docs → audit fixes) | `git log --oneline` — `25b98e3`, `efc723e`, `a9a62ee`, `8dc7183`, `0046e4a`, `33dce8a`, `72204cf` |
+| Commit history (scaffold → playable → rename → calibration → docs → audit fixes) | `git log --oneline` — `25b98e3`, `efc723e`, `a9a62ee`, `8dc7183`, `0046e4a`, `33dce8a`, `72204cf`, `37261a6` |
 | Test + verification results | `METHODOLOGY.md` §6, `PROGRESS.md`, `CALIBRATION.md` |
 
 **One gap, stated honestly:** the build plan called for screenshots
