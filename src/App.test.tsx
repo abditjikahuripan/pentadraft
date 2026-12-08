@@ -36,7 +36,12 @@ function startDuelAndBan() {
   expect(screen.getByText(/Your pick 1 of 5/)).toBeInTheDocument();
 }
 
-describe('PENTADRAFT UI flow', () => {
+// Generous wall-clock timeout: these tests drive real React renders
+// through fake timers, and each full duel takes ~3–4 s of wall clock
+// even when idle. The default 5 s timeout trips under parallel load
+// (shared CI/VM CPUs), which looked like a logic failure but was only
+// the clock running out — see PROGRESS.md "Flaky UI test" note.
+describe('PENTADRAFT UI flow', { timeout: 30_000 }, () => {
   beforeEach(() => {
     vi.useFakeTimers();
     window.localStorage.clear();
@@ -44,6 +49,7 @@ describe('PENTADRAFT UI flow', () => {
 
   afterEach(() => {
     cleanup();
+    vi.restoreAllMocks();
     vi.useRealTimers();
   });
 
@@ -75,9 +81,14 @@ describe('PENTADRAFT UI flow', () => {
     fireEvent.click(screen.getByTestId('view-board-result'));
     expect(screen.getByText('Tester')).toBeInTheDocument();
 
-    // Back to the result, then a clean reset into a new duel.
+    // Back to the result, then "Play again" returns to the title screen.
     fireEvent.click(screen.getByTestId('back-from-board'));
     fireEvent.click(screen.getByTestId('play-again'));
+    expect(screen.getByTestId('start-duel')).toBeInTheDocument();
+    expect(screen.getByText('Out-draft the machine in 90 seconds.')).toBeInTheDocument();
+
+    // Starting a fresh duel from the title resets the pool cleanly.
+    fireEvent.click(screen.getByTestId('start-duel'));
     expect(screen.getByText('Ban one hero')).toBeInTheDocument();
     // Clean reset: the full 12-hero pool is back.
     expect(document.querySelectorAll('[data-testid^="hero-"]')).toHaveLength(12);
@@ -106,7 +117,29 @@ describe('PENTADRAFT UI flow', () => {
     fireEvent.click(screen.getByTestId('view-board'));
     // The saved row (a <td>, distinct from the "Player" column header).
     expect(screen.getByRole('cell', { name: 'Player' })).toBeInTheDocument();
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(screen.getByTestId('clear-board'));
     expect(screen.getByText(/No duels recorded yet/)).toBeInTheDocument();
+  });
+
+  it('cancelling the clear confirmation keeps the leaderboard', () => {
+    render(<App />);
+    startDuelAndBan();
+    for (let round = 0; round < 5; round++) {
+      const buttons = availableHeroButtons();
+      if (buttons.length === 0) break;
+      fireEvent.click(buttons[0]);
+      if (screen.queryByText(/YOU WIN!|AI WINS|DRAW/)) break;
+      advance(800);
+    }
+    fireEvent.click(screen.getByTestId('save-score'));
+    fireEvent.click(screen.getByTestId('back-title'));
+    fireEvent.click(screen.getByTestId('view-board'));
+    expect(screen.getByRole('cell', { name: 'Player' })).toBeInTheDocument();
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    fireEvent.click(screen.getByTestId('clear-board'));
+    // Entry survives the cancelled confirmation.
+    expect(screen.getByRole('cell', { name: 'Player' })).toBeInTheDocument();
+    expect(screen.queryByText(/No duels recorded yet/)).not.toBeInTheDocument();
   });
 });

@@ -111,3 +111,62 @@ thoroughness/many-options rule, the fallback plans are:
   workspace (`pentadraft/`) and is ready to push the moment a repo
   exists. Repo creation is not on the critical path until deploy
   (25 Dec–4 Jan).
+
+## Real-browser verification — 2026-12-08 17:10–17:12 WIB (CLOSED)
+Live site https://abditjikahuripan.github.io/pentadraft/ playtested end-to-end in cloud browser. Full duel played: ban Kael Ironwall (AI banned Bruna Stoneheart), 5 alternating picks, timer 1:30 → 1:24 confirmed, live score 13 vs 17 mid-draft, result YOU WIN 42–40 (seed #1428320179) with transparent breakdown both sides. Leaderboard save/clear/play-again all work. Test data cleaned (leaderboard cleared). No functional bugs. Minor notes (non-blocking): "Clear leaderboard" has no confirm dialog; "Play again" goes straight to ban phase, skipping title screen.
+
+## Playtest fixes + 10,000-duel calibration — 2026-12-08 ~20:15 WIB
+
+Two minor notes from the real-browser playtest (17:10 WIB) fixed:
+
+1. **"Clear leaderboard" now asks first** — `window.confirm('Clear the
+   leaderboard? This removes all saved scores on this device.')` in
+   `src/App.tsx` (`handleClearBoard`). New test: cancelling the dialog
+   keeps the entries; confirming clears them.
+2. **"Play again" returns to the title screen** — the result screen's
+   button now calls `backToTitle` instead of starting a new duel
+   directly, so the next duel starts deliberately. Full-duel test
+   updated: play-again → title → Start duel → ban phase with the full
+   12-hero pool.
+
+### Calibration (pulled forward from 5 Jan 2027)
+
+`src/engine/calibration.test.ts` runs 10,000 seeded duels per batch
+through the same `playDuel` code path as the live game (seeds 1–10,000)
+and writes the full numbers to `CALIBRATION.md`:
+
+- Greedy vs greedy: player 56.6% / AI 36.6% / draw 6.8%; means 75.62
+  vs 72.14 (gap 3.48 — first-pick edge, duel balanced).
+- Random vs greedy: AI 58.1% / player 36.4% / draw 5.5%; means 67.30
+  vs 63.20 (AI +4.10 — a real edge, not a coin flip; greedy human
+  gains ~12.4 mean points over random: 75.62 vs 63.20).
+- Component means: balance dominates (~43 of ~75 total), synergy ~32
+  greedy / ~25 random, counter ~0 when both sides draft greedily
+  (symmetric, as expected), duplicate penalty ~0 greedy / −0.80 random.
+- No scoring-formula or roster changes — v1 weights stay as-is.
+
+### Flaky UI test — root cause found and fixed
+
+The full-duel UI test failed intermittently (~2 in 10 full-suite runs).
+It was NOT a logic bug: the failure was always `TestTimeoutError:
+Test timed out in 5000ms`. The two longest UI tests take ~2.5–4 s of
+wall clock even idle, so any CPU contention (parallel workers on a
+shared 1.5-CPU VM) pushed them over Vitest's 5 s default timeout.
+Reproduced on demand: 12 parallel runs of `App.test.tsx` failed 12/12
+with the same timeout. Fix: `describe('PENTADRAFT UI flow',
+{ timeout: 30_000 })` in `src/App.test.tsx` (comment explains why).
+Verified: 8/8 parallel runs pass after the fix. The duel seed comes
+from `Date.now()` under fake timers (fake clock starts at real now),
+so seeds vary run to run — the flow is seed-independent, only the
+wall-clock budget was the problem.
+
+Also fixed while here: `tsconfig.app.json` `"types"` now includes
+`"node"` (`@types/node` was already a devDependency) so the
+calibration test's `node:fs`/`node:path` imports typecheck.
+
+### Verification (8 Dec 2026, VM)
+
+- `npm test` — **37/37 pass** (7 files: 8 scoring + 7 draft + 9 AI +
+  4 duel + 4 leaderboard + 4 UI flow + 1 calibration).
+- `npm run typecheck` — clean. `npm run lint` — **0 warnings, 0 errors**.
+- `npm run build` — clean (dist: 239.91 kB JS / 75.25 kB gzip).

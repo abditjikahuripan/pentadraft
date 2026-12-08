@@ -102,18 +102,33 @@ src/
   App.test.tsx          # UI flow tests (jsdom + fake timers)
 ```
 
-## Scoring weights (v1)
+## Scoring weights (v1) — calibrated 8 Dec 2026
 
 The weights in `src/engine/scoring.ts` are the starting point. They are
-tuned **only** from real calibration data (10,000 AI-vs-AI simulations,
-Jan 2027) and every change is recorded here — never tuned silently.
+tuned **only** from real calibration data, and every change is recorded
+here — never tuned silently.
+
+Calibration ran **8 Dec 2026** (pulled forward from Jan 2027):
+`src/engine/calibration.test.ts`, 10,000 seeded duels per batch, full
+numbers in [`CALIBRATION.md`](./CALIBRATION.md):
+
+- **Greedy vs greedy** (both sides use the AI drafter): player wins
+  56.6%, AI 36.6%, draws 6.8%; mean totals 75.62 vs 72.14 — a small
+  first-pick edge, the duel is balanced when both sides draft well.
+- **Random vs greedy**: AI wins 58.1%, random player 36.4%, draws 5.5%;
+  mean totals 67.30 vs 63.20 — the AI is a real opponent, not a coin
+  flip. A greedy human gains ~12 points over a random one (75.62 vs
+  63.20 mean), which is the skill signal the game rewards.
+
+No weight changes were made from this run — v1 weights stay as-is.
 
 ## Still to do before submission
 
-- 10,000-duel calibration (5–6 Jan 2027) + honest results in this README.
-- GitHub repo + GitHub Pages deploy + real-browser playtest from the
-  public link (repo creation is blocked on the GitHub login — see
-  `PROGRESS.md` for the plan B/C).
+- ~~10,000-duel calibration~~ — done 8 Dec 2026, see `CALIBRATION.md`.
+- ~~GitHub repo + GitHub Pages deploy + real-browser playtest~~ — done:
+  repo [`abditjikahuripan/pentadraft`](https://github.com/abditjikahuripan/pentadraft),
+  live at <https://abditjikahuripan.github.io/pentadraft/>, full duel
+  playtested in a real browser 8 Dec 2026 17:10 WIB (YOU WIN 42–40).
 - Methodology write-up + tooling explanation + `AI_WORKFLOW_STORY.md`
   (bonus $1,000).
 - Demo video ≤3 minutes (screen recording + English narration + captions).

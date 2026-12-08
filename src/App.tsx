@@ -9,7 +9,8 @@
  *   If the timer runs out, the remaining picks are auto-picked with
  *   the same greedy logic and the result screen says so honestly.
  * - Result: transparent score breakdowns for both sides, save to the
- *   offline leaderboard, clean reset with "Play again".
+ *   offline leaderboard, "Play again" returns to the title screen
+ *   so the next duel starts deliberately, not by accident.
  *
  * All randomness comes from one seeded RNG per duel (mulberry32), so
  * every duel is reproducible from the seed shown on the result screen.
@@ -131,6 +132,15 @@ export default function App() {
     setBoard(loadEntries());
     setBoardFrom(from);
     setScreen('board');
+  }, []);
+
+  // Clearing wipes every saved score on this device, so it asks first.
+  const handleClearBoard = useCallback(() => {
+    if (!window.confirm('Clear the leaderboard? This removes all saved scores on this device.')) {
+      return;
+    }
+    clearLeaderboard();
+    setBoard([]);
   }, []);
 
   const handleBan = (heroId: string) => {
@@ -465,7 +475,7 @@ export default function App() {
           </div>
 
           <div className="button-row">
-            <button type="button" className="btn btn-primary" onClick={startDuel} data-testid="play-again">
+            <button type="button" className="btn btn-primary" onClick={backToTitle} data-testid="play-again">
               Play again
             </button>
             <button
@@ -492,10 +502,7 @@ export default function App() {
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => {
-                clearLeaderboard();
-                setBoard([]);
-              }}
+              onClick={handleClearBoard}
               data-testid="clear-board"
             >
               Clear leaderboard
