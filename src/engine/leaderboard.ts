@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — offline leaderboard (localStorage, no network).
+ * PENTADRAFT — offline leaderboard (localStorage, no network).
  *
  * Top 10 results, newest best first, persisted in the player's own
  * browser. Works fully offline — a stated plus in the Category 3
@@ -21,7 +21,7 @@ export interface LeaderboardEntry {
   seed: number;
 }
 
-export const LEADERBOARD_KEY = 'draft-duel-leaderboard-v1';
+export const LEADERBOARD_KEY = 'pentadraft-leaderboard-v1';
 export const MAX_ENTRIES = 10;
 
 let memoryEntries: LeaderboardEntry[] | null = null;

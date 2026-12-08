@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — hero card (pool grid).
+ * PENTADRAFT — hero card (pool grid).
  *
  * States: available (clickable), mine (picked by the player),
  * opponent (picked by the AI), banned, disabled (not your turn /

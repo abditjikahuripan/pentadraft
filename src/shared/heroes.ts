@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — fictional hero roster.
+ * PENTADRAFT — fictional hero roster.
  *
  * All 12 heroes are ORIGINAL characters created for this game.
  * No names, artwork, or data from VALORANT, League of Legends, or any

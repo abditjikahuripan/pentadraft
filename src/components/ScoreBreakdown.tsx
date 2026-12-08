@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — transparent score breakdown.
+ * PENTADRAFT — transparent score breakdown.
  *
  * Every component of the deterministic formula is shown with its
  * signed value and a bar, so the player sees *why* the draft scored

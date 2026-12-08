@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — offline leaderboard table (top 10, localStorage).
+ * PENTADRAFT — offline leaderboard table (top 10, localStorage).
  */
 import type { LeaderboardEntry } from '../engine/leaderboard';
 

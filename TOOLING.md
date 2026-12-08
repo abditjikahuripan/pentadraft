@@ -1,6 +1,6 @@
 # TOOLING.md — How this project uses JetBrains tools
 
-DRAFT DUEL is built for the **Cloud9 x JetBrains: Sky's The Limit
+PENTADRAFT is built for the **Cloud9 x JetBrains: Sky's The Limit
 Hackathon 2026** (Category 3: Event Mini Game). The hackathon rules
 require the project to be built with **at least one JetBrains tool**,
 and the submission guidance explicitly encourages committing the

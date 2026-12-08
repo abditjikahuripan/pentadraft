@@ -1,11 +1,11 @@
-# Junie Guidelines — DRAFT DUEL
+# Junie Guidelines — PENTADRAFT
 
 These are the working rules for Junie (JetBrains AI coding agent) on this
 project. They apply to every task Junie performs here.
 
 ## Project facts
 
-- **DRAFT DUEL** — a 90-second draft-duel mini game for the Cloud9 x
+- **PENTADRAFT** — a 90-second pentadraft mini game for the Cloud9 x
   JetBrains hackathon, Category 3 (Event Mini Game). Deadline: 13 Jan 2027
   02:00 WIB.
 - Stack: TypeScript (strict) + Vite + React 19 + Vitest. No backend, no

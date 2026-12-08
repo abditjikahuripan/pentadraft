@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — role colour palette (shared by artwork and cards).
+ * PENTADRAFT — role colour palette (shared by artwork and cards).
  *
  * Solid colours only, no gradients. Kept in its own module so
  * component files export components only (fast-refresh rule).

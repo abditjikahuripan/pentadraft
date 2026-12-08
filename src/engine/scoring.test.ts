@@ -1,7 +1,7 @@
 /**
  * Unit tests for the deterministic scoring engine.
  *
- * The engine is the heart of DRAFT DUEL, so its guarantees are tested
+ * The engine is the heart of PENTADRAFT, so its guarantees are tested
  * directly: determinism (same input → same score), a deliberately strong
  * draft beats a deliberately weak one, and a strong draft beats the
  * average of seeded random drafts.

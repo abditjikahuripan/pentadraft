@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — full-duel simulation (pure logic, no UI).
+ * PENTADRAFT — full-duel simulation (pure logic, no UI).
  *
  * Plays a whole duel from a seed: player ban, AI ban, then alternating
  * picks (player first) until both teams have 5 heroes. Used by the unit

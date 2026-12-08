@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — draft-state helpers (pure functions, no UI).
+ * PENTADRAFT — draft-state helpers (pure functions, no UI).
  *
  * A duel draft: each side picks 5 heroes, alternating, from a shared
  * pool of 12 that shrinks as heroes are taken (Fearless-style — a hero

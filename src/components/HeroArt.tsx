@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — original code-drawn hero artwork (SVG, no image files).
+ * PENTADRAFT — original code-drawn hero artwork (SVG, no image files).
  *
  * Every hero gets a consistent crest: a dark rounded badge in the
  * role's dark colour, a disc in the role's main colour, and one

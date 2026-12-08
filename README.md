@@ -1,6 +1,6 @@
-# DRAFT DUEL — Out-draft the machine in 90 seconds
+# PENTADRAFT — Out-draft the machine in 90 seconds
 
-A 90-second draft-duel mini game for the **Cloud9 x JetBrains: Sky's The
+A 90-second pentadraft mini game for the **Cloud9 x JetBrains: Sky's The
 Limit Hackathon 2026** (Category 3: Event Mini Game).
 
 **Status: PLAYABLE (8 Dec 2026).** The full game loop is built and

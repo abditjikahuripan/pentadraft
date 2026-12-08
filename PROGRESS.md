@@ -1,4 +1,4 @@
-# DRAFT DUEL — Progress (8 Dec 2026)
+# PENTADRAFT — Progress (8 Dec 2026)
 
 ## Done today — full game is PLAYABLE
 
@@ -72,7 +72,7 @@ a complete, playable loop in the browser — not a scaffold.
 - `npm run build` — clean (dist: 239.79 kB JS / 75.20 kB gzip,
   7.41 kB CSS).
 - Static serve of `dist/` — `index.html`, CSS, JS all **HTTP 200**,
-  correct title ("Draft Duel — Out-draft the machine in 90 seconds").
+  correct title ("Pentadraft — Out-draft the machine in 90 seconds").
 
 ## NOT yet verified (honest)
 
@@ -101,13 +101,13 @@ GitHub mail exists in that mailbox). Per the standing
 thoroughness/many-options rule, the fallback plans are:
 
 - **Plan B:** create a fresh GitHub account under Abdi's Gmail and
-  create `draft-duel` there (needs Abdi's explicit OK — never create
+  create `pentadraft` there (needs Abdi's explicit OK — never create
   an account silently).
 - **Plan C:** Abdi creates the repo himself (2 minutes at
-  github.com/new: name `draft-duel`, Public, README + MIT) and Muse
+  github.com/new: name `pentadraft`, Public, README + MIT) and Muse
   pushes the code once access works; or host the demo elsewhere
   (e.g. Vercel/Netlify free tier) while the repo question is settled.
 - The game code itself is unaffected — everything lives in this
-  workspace (`draft-duel/`) and is ready to push the moment a repo
+  workspace (`pentadraft/`) and is ready to push the moment a repo
   exists. Repo creation is not on the critical path until deploy
   (25 Dec–4 Jan).

@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — deterministic scoring engine.
+ * PENTADRAFT — deterministic scoring engine.
  *
  * Pure functions only: same input always produces the same score.
  * No randomness, no model calls, no hidden state.

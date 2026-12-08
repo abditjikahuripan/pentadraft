@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — AI drafter v1 (deterministic, seeded).
+ * PENTADRAFT — AI drafter v1 (deterministic, seeded).
  *
  * The AI uses the same public scoring engine as the player
  * (src/engine/scoring.ts) — no hidden knowledge, no model calls.

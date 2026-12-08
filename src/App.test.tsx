@@ -1,5 +1,5 @@
 /**
- * UI flow tests for DRAFT DUEL (jsdom + fake timers).
+ * UI flow tests for PENTADRAFT (jsdom + fake timers).
  *
  * Covers the whole loop a booth player walks: title → ban → 90-second
  * duel vs the AI → result screen with transparent scores → save to
@@ -36,7 +36,7 @@ function startDuelAndBan() {
   expect(screen.getByText(/Your pick 1 of 5/)).toBeInTheDocument();
 }
 
-describe('DRAFT DUEL UI flow', () => {
+describe('PENTADRAFT UI flow', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     window.localStorage.clear();
@@ -49,7 +49,7 @@ describe('DRAFT DUEL UI flow', () => {
 
   it('plays a full duel: title → ban → picks → result → save → leaderboard → play again', () => {
     render(<App />);
-    expect(screen.getByText('DRAFT DUEL')).toBeInTheDocument();
+    expect(screen.getByText('PENTADRAFT')).toBeInTheDocument();
 
     startDuelAndBan();
 

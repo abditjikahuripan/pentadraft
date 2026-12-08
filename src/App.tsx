@@ -1,5 +1,5 @@
 /**
- * DRAFT DUEL — full game UI.
+ * PENTADRAFT — full game UI.
  *
  * Screens: title → ban → duel (90 s) → result → leaderboard.
  *
@@ -280,7 +280,7 @@ export default function App() {
       {screen === 'title' && (
         <section className="screen screen-title">
           <p className="kicker">Cloud9 x JetBrains · Category 3 · Event Mini Game</p>
-          <h1>DRAFT DUEL</h1>
+          <h1>PENTADRAFT</h1>
           <p className="tagline">Out-draft the machine in 90 seconds.</p>
           <p className="intro">
             You face a deterministic AI drafter. Ban one hero, pick five from a pool that
@@ -513,7 +513,7 @@ export default function App() {
       )}
 
       <footer className="game-footer">
-        DRAFT DUEL — Cloud9 x JetBrains hackathon · Category 3 · All heroes fictional &amp;
+        PENTADRAFT — Cloud9 x JetBrains hackathon · Category 3 · All heroes fictional &amp;
         original · Deterministic engine, no luck, no hidden numbers
       </footer>
     </main>
