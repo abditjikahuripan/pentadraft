@@ -129,8 +129,9 @@ No weight changes were made from this run — v1 weights stay as-is.
   repo [`abditjikahuripan/pentadraft`](https://github.com/abditjikahuripan/pentadraft),
   live at <https://abditjikahuripan.github.io/pentadraft/>, full duel
   playtested in a real browser 8 Dec 2026 17:10 WIB (YOU WIN 42–40).
-- Methodology write-up + tooling explanation + `AI_WORKFLOW_STORY.md`
-  (bonus $1,000).
+- ~~Methodology write-up + tooling explanation + `AI_WORKFLOW_STORY.md`
+  (bonus $1,000)~~ — done 8 Dec 2026, see `METHODOLOGY.md` and
+  `AI_WORKFLOW_STORY.md` (commit `33dce8a`).
 - Demo video ≤3 minutes (screen recording + English narration + captions).
 - Devpost submission (target 11–12 Jan 2027).
 
