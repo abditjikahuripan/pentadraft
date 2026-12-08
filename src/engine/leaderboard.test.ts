@@ -9,6 +9,7 @@ import {
   loadEntries,
   recordResult,
   bestScore,
+  LEADERBOARD_KEY,
   MAX_ENTRIES,
 } from './leaderboard';
 import type { LeaderboardEntry } from './leaderboard';
@@ -57,5 +58,45 @@ describe('leaderboard', () => {
     clearLeaderboard();
     expect(loadEntries()).toEqual([]);
     expect(bestScore()).toBe(0);
+  });
+
+  it('drops malformed stored entries instead of passing them to the table', () => {
+    // localStorage is user-writable: entries may be missing fields,
+    // have wrong types, or be outright junk. Only fully valid
+    // entries may survive loading.
+    const store = new Map<string, string>();
+    const fakeStorage = {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        store.set(k, v);
+      },
+      removeItem: (k: string) => {
+        store.delete(k);
+      },
+    };
+    const holder = globalThis as Record<string, unknown>;
+    const prev = holder.localStorage;
+    holder.localStorage = fakeStorage;
+    try {
+      const good = entry(42);
+      const malformed: unknown[] = [
+        { ...good, result: undefined }, // missing result
+        { ...good, result: 'MAYBE' }, // invalid result value
+        { ...good, score: '42' }, // wrong type
+        { ...good, seed: 'one' }, // wrong type
+        { ...good, date: 20261208 }, // wrong type
+        { name: 7, score: 1, result: 'WIN', myScore: 1, aiScore: 0, date: '2026-12-08', seed: 1 },
+        'not-an-object',
+        null,
+      ];
+      store.set(LEADERBOARD_KEY, JSON.stringify([good, ...malformed]));
+      const loaded = loadEntries();
+      expect(loaded).toHaveLength(1);
+      expect(loaded[0].score).toBe(42);
+      expect(loaded[0].result).toBe('WIN');
+    } finally {
+      if (prev === undefined) delete holder.localStorage;
+      else holder.localStorage = prev;
+    }
   });
 });

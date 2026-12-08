@@ -3,7 +3,7 @@
  *
  * Plays a whole duel from a seed: player ban, AI ban, then alternating
  * picks (player first) until both teams have 5 heroes. Used by the unit
- * tests and by the 10,000-duel calibration runs (Jan 2027) — the same
+ * tests and by the 10,000-duel calibration runs (8 Dec 2026) — the same
  * code path the live game uses, minus the human.
  *
  * A strategy is a function that picks a hero id from the current draft

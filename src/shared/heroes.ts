@@ -82,8 +82,8 @@ export const HEROES: readonly Hero[] = [
   },
   // ---- Striker (damage) ----
   {
-    id: 'vex',
-    name: 'Vex Quickblade',
+    id: 'ryn',
+    name: 'Ryn Quickblade',
     role: 'Striker',
     traits: ['Swift', 'Shadow'],
     blurb: 'Gone before you hear the blade.',
@@ -118,8 +118,8 @@ export const HEROES: readonly Hero[] = [
     blurb: 'Binds the dark to do her bidding.',
   },
   {
-    id: 'milo',
-    name: 'Milo Brightmend',
+    id: 'wren',
+    name: 'Wren Brightmend',
     role: 'Weaver',
     traits: ['Rally', 'Warding'],
     blurb: 'Patches wounds, guards the camp.',

@@ -31,7 +31,9 @@ export default function LeaderboardTable({ entries }: { entries: LeaderboardEntr
               <strong>{e.score}</strong> <span className="board-detail">({e.myScore}–{e.aiScore})</span>
             </td>
             <td>
-              <span className={`result-badge result-${e.result.toLowerCase()}`}>{e.result}</span>
+              <span className={`result-badge result-${(e.result ?? 'DRAW').toLowerCase()}`}>
+                {e.result ?? 'DRAW'}
+              </span>
             </td>
             <td>{new Date(e.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</td>
           </tr>

@@ -7,11 +7,11 @@
  * average of seeded random drafts.
  *
  * Fixtures (hand-computed, see comments):
- * - STRONG: kael, bruna, lyra, vex, orin — 4 roles, shared traits
+ * - STRONG: kael, bruna, lyra, ryn, orin — 4 roles, shared traits
  *   (Fortify/Rally/Warding chains), synergy 30, balance 45.
- * - WEAK: kael, bruna, vex, zara, kito — only 2 roles, 3 Strikers,
+ * - WEAK: kael, bruna, ryn, zara, kito — only 2 roles, 3 Strikers,
  *   synergy 18, balance 20, duplicate penalty −8.
- * - OPPONENT (fixed for both): durn, sable, milo, tessa, fenris.
+ * - OPPONENT (fixed for both): durn, sable, wren, tessa, fenris.
  *   Counter vs this opponent is 0 for both teams, so the comparison
  *   isolates synergy + balance + duplicate penalty.
  *   STRONG total = 30 + 0 + 45 + 0 = 75.
@@ -22,9 +22,9 @@ import { HEROES, getHero } from '../shared/heroes';
 import { scoreDraft, describeScore, countRoles } from './scoring';
 import { seededShuffle } from './draft';
 
-const strong = ['kael', 'bruna', 'lyra', 'vex', 'orin'].map(getHero);
-const weak = ['kael', 'bruna', 'vex', 'zara', 'kito'].map(getHero);
-const opponent = ['durn', 'sable', 'milo', 'tessa', 'fenris'].map(getHero);
+const strong = ['kael', 'bruna', 'lyra', 'ryn', 'orin'].map(getHero);
+const weak = ['kael', 'bruna', 'ryn', 'zara', 'kito'].map(getHero);
+const opponent = ['durn', 'sable', 'wren', 'tessa', 'fenris'].map(getHero);
 
 describe('scoreDraft', () => {
   it('is deterministic: same input gives the same breakdown', () => {
@@ -67,8 +67,8 @@ describe('scoreDraft', () => {
   });
 
   it('counter component: a full Striker team crushes a Weaver team', () => {
-    const strikers = ['vex', 'zara', 'kito', 'vex', 'zara'].map(getHero);
-    const weavers = ['lyra', 'sable', 'milo', 'lyra', 'sable'].map(getHero);
+    const strikers = ['ryn', 'zara', 'kito', 'ryn', 'zara'].map(getHero);
+    const weavers = ['lyra', 'sable', 'wren', 'lyra', 'sable'].map(getHero);
     const b = scoreDraft(strikers, weavers);
     // 5 Strikers × 5 Weavers, Striker counters Weaver: 25 × +2 = +50.
     expect(b.counter).toBe(50);

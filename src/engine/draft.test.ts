@@ -29,22 +29,22 @@ describe('banHero / pickHero', () => {
     expect(d1).not.toBeNull();
     expect(d1!.phase).toBe('ban');
     expect(d1!.pool).not.toContain('kael');
-    const d2 = banHero(d1!, 'vex');
+    const d2 = banHero(d1!, 'ryn');
     expect(d2).not.toBeNull();
     expect(d2!.phase).toBe('pick');
-    expect(d2!.bans).toEqual(['kael', 'vex']);
+    expect(d2!.bans).toEqual(['kael', 'ryn']);
   });
 
   it('cannot ban or pick a hero that is not in the pool', () => {
     const d0 = createDraft();
     expect(banHero(d0, 'nope')).toBeNull();
-    const d1 = banHero(banHero(d0, 'kael')!, 'vex')!;
+    const d1 = banHero(banHero(d0, 'kael')!, 'ryn')!;
     expect(pickHero(d1, 'me', 'kael')).toBeNull(); // banned hero
     expect(pickHero(d1, 'me', 'nope')).toBeNull();
   });
 
   it('a picked hero leaves the pool and cannot be picked again', () => {
-    const d0 = banHero(banHero(createDraft(), 'kael')!, 'vex')!;
+    const d0 = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
     const d1 = pickHero(d0, 'me', 'bruna');
     expect(d1).not.toBeNull();
     expect(d1!.myTeam).toEqual(['bruna']);
@@ -53,9 +53,9 @@ describe('banHero / pickHero', () => {
   });
 
   it('draft completes when both teams have 5 heroes', () => {
-    let d = banHero(banHero(createDraft(), 'kael')!, 'vex')!;
+    let d = banHero(banHero(createDraft(), 'kael')!, 'ryn')!;
     const myPicks = ['bruna', 'lyra', 'zara', 'orin', 'tessa'];
-    const oppPicks = ['durn', 'kito', 'sable', 'milo', 'fenris'];
+    const oppPicks = ['durn', 'kito', 'sable', 'wren', 'fenris'];
     for (let i = 0; i < 5; i++) {
       d = pickHero(d, 'me', myPicks[i])!;
       d = pickHero(d, 'opponent', oppPicks[i])!;

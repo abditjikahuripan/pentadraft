@@ -1,8 +1,10 @@
 # PENTADRAFT — Calibration (10,000 duels per batch)
 
-Generated: 2026-12-08T13:18:17.064Z · Method: `src/engine/calibration.test.ts` (Vitest) ·
+Generated: 2026-12-08T14:48:01.321Z · Method: `src/engine/calibration.test.ts` (Vitest) ·
 seeded `playDuel` from `src/engine/duel.ts`, seeds 1–10,000 · Scoring formula
-and hero roster unchanged (v1 weights).
+and hero roles/traits unchanged (v1 weights); two hero display names
+renamed 8 Dec 2026 (Vex → Ryn, Milo → Wren) for originality — mechanics
+identical.
 
 ## Batch A — Greedy vs greedy (both sides use the AI drafter)
 
@@ -10,17 +12,17 @@ and hero roster unchanged (v1 weights).
 
 | Metric | Player side | AI side |
 |---|---:|---:|
-| Wins | 5660 (56.6%) | 3659 (36.6%) |
-| Draws | 681 (6.8%) | — |
-| Total score — mean | 75.62 | 72.14 |
-| Total score — median | 75.00 | 71.00 |
-| Total score — min | 47 | 32 |
-| Total score — max | 103 | 101 |
-| Total score — stddev | 8.66 | 9.43 |
-| Mean synergy | 32.62 | 30.05 |
-| Mean counter | 0.01 | -0.01 |
-| Mean balance | 43.01 | 42.28 |
-| Mean duplicate penalty | -0.01 | -0.19 |
+| Wins | 5389 (53.9%) | 3727 (37.3%) |
+| Draws | 884 (8.8%) | — |
+| Total score — mean | 73.69 | 71.12 |
+| Total score — median | 73.00 | 71.00 |
+| Total score — min | 46 | 32 |
+| Total score — max | 101 | 101 |
+| Total score — stddev | 8.24 | 9.12 |
+| Mean synergy | 30.57 | 29.06 |
+| Mean counter | -0.00 | 0.00 |
+| Mean balance | 43.16 | 42.32 |
+| Mean duplicate penalty | -0.02 | -0.26 |
 
 Reading: the two sides use the identical engine, so the gap between their
 means measures the first-pick edge only. A small gap means the draft is
@@ -32,17 +34,17 @@ balanced; a large gap would mean going first is worth too much.
 
 | Metric | Player side | AI side |
 |---|---:|---:|
-| Wins | 3645 (36.4%) | 5805 (58.1%) |
-| Draws | 550 (5.5%) | — |
-| Total score — mean | 63.20 | 67.30 |
+| Wins | 3642 (36.4%) | 5734 (57.3%) |
+| Draws | 624 (6.2%) | — |
+| Total score — mean | 62.38 | 66.21 |
 | Total score — median | 63.00 | 67.00 |
 | Total score — min | 18 | 24 |
-| Total score — max | 103 | 103 |
-| Total score — stddev | 11.36 | 10.21 |
-| Mean synergy | 25.01 | 27.43 |
-| Mean counter | -0.26 | 0.26 |
-| Mean balance | 39.25 | 40.33 |
-| Mean duplicate penalty | -0.80 | -0.72 |
+| Total score — max | 101 | 101 |
+| Total score — stddev | 11.06 | 9.83 |
+| Mean synergy | 24.22 | 26.22 |
+| Mean counter | -0.24 | 0.24 |
+| Mean balance | 39.23 | 40.46 |
+| Mean duplicate penalty | -0.83 | -0.70 |
 
 Reading: the AI must clearly beat a random drafter — higher win rate and a
 higher mean total — to be a credible opponent. The size of the gap is the

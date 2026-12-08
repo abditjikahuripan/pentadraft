@@ -10,7 +10,8 @@ a complete, playable loop in the browser — not a scaffold.
 
 - `src/engine/ai.ts` — greedy AI drafter v1: uses the same public
   scoring engine as the player, seeded jitter (±2 points) among
-  near-ties for variety. Bans deny the other side's best weapon.
+  near-ties for variety. Bans are targeted: the AI bans a hero with
+  the highest synergy potential against the pool (see `banValue`).
   `suggestPick` reuses the same logic for timeout auto-picks.
 - `src/engine/duel.ts` — full-duel simulation (ban → alternating
   picks → scores → winner). Same code path as the live game; reused
@@ -64,30 +65,30 @@ a complete, playable loop in the browser — not a scaffold.
 3. Lint warning: `ROLE_COLORS` exported from a component file
    (fast-refresh rule) — moved to `src/shared/palette.ts`.
 
-## Verification (8 Dec 2026, VM)
+## Verification (8 Dec 2026, VM — updated after the audit fixes, see bottom)
 
-- `npm test` — **35/35 pass** (6 files: 8 scoring + 7 draft + 9 AI +
-  4 duel + 4 leaderboard + 3 UI flow).
+- `npm test` — **43/43 pass** (8 files: 8 scoring + 7 draft + 11 AI +
+  4 duel + 5 leaderboard + 4 UI flow + 3 leaderboard-table + 1 calibration).
 - `npm run typecheck` — clean. `npm run lint` — **0 warnings, 0 errors**.
-- `npm run build` — clean (dist: 239.79 kB JS / 75.20 kB gzip,
-  7.41 kB CSS).
+- `npm run build` — clean.
 - Static serve of `dist/` — `index.html`, CSS, JS all **HTTP 200**,
   correct title ("Pentadraft — Out-draft the machine in 90 seconds").
+- Real-browser playtest — **done 8 Dec 2026 17:10–17:12 WIB** (see the
+  "Real-browser verification" section below).
 
 ## NOT yet verified (honest)
 
-- **Real click-through in an actual browser** — no headless browser
-  (Chromium/Firefox/Playwright/Puppeteer) is available in this VM.
-  The full loop is covered by jsdom UI tests instead. Must be checked
-  from the GitHub Pages public link at deploy time (25 Dec–4 Jan plan).
 - Visual polish of the SVG crests — constructed from simple geometric
   shapes; not yet eyeballed in a real render.
 
-## Still to do (unchanged from BUILD_PLAN.md, except the game core)
+## Still to do (updated 8 Dec 2026 — game core, calibration, repo, docs done)
 
-- 10,000-duel calibration (5–6 Jan 2027) + honest results in README.
-- GitHub repo + GitHub Pages deploy + real-browser playtest.
-- Methodology write-up + tooling explanation + `AI_WORKFLOW_STORY.md`.
+- ~~10,000-duel calibration~~ — done 8 Dec 2026, re-run after the ban
+  fix; see `CALIBRATION.md`.
+- ~~GitHub repo + GitHub Pages deploy + real-browser playtest~~ — done;
+  live at <https://abditjikahuripan.github.io/pentadraft/>.
+- ~~Methodology write-up + tooling explanation + `AI_WORKFLOW_STORY.md`~~
+  — done 8 Dec 2026 (commit `33dce8a`).
 - Demo video ≤3 minutes + Devpost submission (target 11–12 Jan 2027).
 
 ## Blocked / needs a plan B
@@ -170,3 +171,68 @@ calibration test's `node:fs`/`node:path` imports typecheck.
   4 duel + 4 leaderboard + 4 UI flow + 1 calibration).
 - `npm run typecheck` — clean. `npm run lint` — **0 warnings, 0 errors**.
 - `npm run build` — clean (dist: 239.91 kB JS / 75.25 kB gzip).
+
+## Independent audit fixes (F1–F8) — 8 Dec 2026 ~21:40 WIB
+
+An independent audit (`AUDIT.md`, repo commit `72204cf`) found two
+must-fix items before submission plus six minor ones. All eight
+fixed the same evening:
+
+- **F1 (critical, SK):** hero "Vex Quickblade" shared the exact name
+  of LoL champion Vex the Gloomist, and "Milo Brightmend" was one
+  letter from LoL champion Milio (same support/healer role). Both
+  renamed after checking the replacements against the LoL roster:
+  **Vex → Ryn Quickblade** (`ryn`), **Milo → Wren Brightmend**
+  (`wren`) — neither "Ryn" nor "Wren" is a LoL champion (checked
+  against the full 173-champion A–Z list, 8 Dec 2026; the only hits
+  are player summoner names). Renamed everywhere: `heroes.ts`,
+  `HeroArt.tsx`, tests, `METHODOLOGY.md` §3.
+- **F2 (moderate, false claim):** the AI ban was seeded-random, not
+  strategic — at ban time every hero scored identically (15) under
+  the greedy evaluator. Fixed in code, not just in docs: new
+  `banValue` heuristic (`src/engine/ai.ts`) — a hero's synergy
+  potential against the pool (shared-trait count; Wren 6 … Zara 2)
+  — with `BAN_JITTER_WINDOW = 1`, so only near-best heroes can be
+  banned. New tests prove it: exact `banValue` values, and over 500
+  seeds Zara/Ryn/Tessa are never banned while Wren is banned
+  repeatedly. `METHODOLOGY.md` §2/§5, `PROGRESS.md`, and the
+  `chooseBan` docstring rewritten to the true behaviour.
+- **Calibration re-run (F2 consequence):** the targeted ban changed
+  the numbers — Batch A 56.6% → 53.9% player wins (means 75.62 →
+  73.69 vs 72.14 → 71.12; first-pick edge 3.48 → 2.57); Batch B AI
+  58.1% → 57.3% (means 67.30 → 66.21 vs 63.20 → 62.38; edge 4.10 →
+  3.83). Conclusions unchanged (balanced; AI is a real opponent).
+  `CALIBRATION.md` and `METHODOLOGY.md` §7 updated with the new
+  numbers; scoring weights still v1, unchanged.
+- **Skill-test fix (found while fixing F2):** the 50-duel AI-vs-random
+  test failed under the new ban (26/50 wins) because the simulated
+  random side was using the new targeted ban, unlike calibration
+  Batch B. Rewrote it as 200 duels with `randomBan` on the random
+  side (measured 130/200 wins, 65.0%, mean gap ~5.9); thresholds now
+  55% wins + higher mean, with real margin.
+- **F3:** README "Verification" updated to 43/43 + real-browser
+  playtest done; `duel.ts`/`scoring.ts` docstrings fixed (Jan 2027 →
+  8 Dec 2026); `PROGRESS.md` stale 35/35 sections updated.
+- **F4:** "from the first commit" corrected to "from the first code
+  commit (`efc723e`)" in `AI_WORKFLOW_STORY.md` §1/§2 and
+  `TOOLING.md` (initial commit `25b98e3` was only LICENSE + README).
+- **F5:** `.junie/WORKLOG.md` added — reconstructed from
+  `PROGRESS.md` + git history, clearly labelled as a reconstruction
+  with no verbatim prompts; Junie claims in `AI_WORKFLOW_STORY.md`
+  §3 softened with the same caveat.
+- **F6:** `calibration.test.ts` now rewrites `CALIBRATION.md` only
+  when the numbers change (timestamp stripped before comparing).
+- **F7:** `loadEntries` now validates all fields (name, score,
+  result ∈ WIN/LOSS/DRAW, myScore, aiScore, date, seed);
+  `LeaderboardTable` guards `toLowerCase` with `?? 'DRAW'`; tests
+  added (malformed storage entries dropped; table renders a
+  missing-result entry without throwing).
+- **F8:** `AI_WORKFLOW_STORY.md` §6 evidence index now lists
+  `33dce8a` and `72204cf`.
+
+### Verification after the audit fixes (8 Dec 2026, VM)
+
+- `npm test` — **43/43 pass** (8 files: 8 scoring + 7 draft + 11 AI +
+  4 duel + 5 leaderboard + 4 UI flow + 3 leaderboard-table + 1 calibration).
+- `npm run typecheck` — clean. `npm run lint` — **0 warnings, 0 errors**.
+- `npm run build` — clean.

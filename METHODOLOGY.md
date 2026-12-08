@@ -31,8 +31,9 @@ of testing reflexes.
 ## 2. How a duel works
 
 1. **Ban phase.** The player bans 1 hero from the pool of 12; the AI
-   bans 1 hero as well. The AI's ban targets the hero that would be
-   most valuable to the *player* (see §5).
+   bans 1 hero as well. The AI's ban targets a hero with the highest
+   synergy potential against the pool — the most flexible building
+   block of a good draft (see §5).
 2. **Pick phase — 90 seconds.** Player and AI alternate picks, player
    first, until each side has 5 heroes. A picked hero leaves the pool
    (Fearless-style: no hero can be picked twice in one duel).
@@ -65,8 +66,8 @@ dependencies of any kind.
 | Role | Heroes | Role counters |
 |---|---|---|
 | Vanguard | Kael Ironwall · Bruna Stoneheart · Durn the Bulwark | Warden |
-| Striker | Vex Quickblade · Zara Emberfang · Kito Nightarrow | Weaver |
-| Weaver | Lyra Moonweave · Sable Hexbinder · Milo Brightmend | Vanguard |
+| Striker | Ryn Quickblade · Zara Emberfang · Kito Nightarrow | Weaver |
+| Weaver | Lyra Moonweave · Sable Hexbinder · Wren Brightmend | Vanguard |
 | Warden | Orin Gatekeeper · Tessa Stormward · Fenris Frosthold | Striker |
 
 Each hero has exactly 2 of 8 traits (Fortify, Rally, Swift, Arcane,
@@ -128,8 +129,20 @@ as the player — it has no hidden information and no model calls:
   is not perfectly predictable — but every duel is fully reproducible
   from the seed shown on the result screen. There is no
   `Math.random` anywhere in game logic.
-- **Ban.** The AI bans the hero whose greedy value for the *opponent*
-  is highest — it denies the player's best weapon, not a random hero.
+- **Ban.** The AI bans a hero with the highest synergy potential
+  against the pool (`banValue` in `src/engine/ai.ts`): the number of
+  traits that hero shares with the other heroes still available.
+  With the full 12-hero pool the values are Wren 6; Kael, Bruna,
+  Durn, Lyra, Orin, Fenris 5; Kito, Sable 4; Ryn, Tessa 3; Zara 2.
+  The AI bans among the heroes within 1 point of the best
+  (`BAN_JITTER_WINDOW = 1`), chosen with the seeded RNG — so the ban
+  is targeted (low-potential heroes are never banned) but not
+  perfectly predictable. At ban time both teams are empty, so a
+  hero's potential is the same for either side; the ban denies the
+  most flexible building block, whoever would have taken it. The
+  test suite proves this directly: over 500 seeds Zara, Ryn, and
+  Tessa are never banned while Wren is banned repeatedly
+  (`src/engine/ai.test.ts`).
 - **Timeout auto-pick.** The same greedy logic fills the player's
   remaining picks if the timer runs out (see §2).
 
@@ -137,12 +150,13 @@ as the player — it has no hidden information and no model calls:
 
 Re-run 8 December 2026 (VM, after the calibration work):
 
-- `npm test` — **37/37 pass** across 7 files: 8 scoring, 7 draft,
-  9 AI, 4 duel simulation, 4 leaderboard, 4 UI flow (jsdom, incl. a
-  full duel and the timeout path), 1 calibration.
+- `npm test` — **43/43 pass** across 8 files: 8 scoring, 7 draft,
+  11 AI, 4 duel simulation, 5 leaderboard, 4 UI flow (jsdom, incl. a
+  full duel and the timeout path), 3 leaderboard-table rendering,
+  1 calibration.
 - `npm run typecheck` (`tsc -b`, strict) — clean.
 - `npm run lint` (oxlint) — 0 warnings, 0 errors.
-- `npm run build` — clean (239.91 kB JS / 75.25 kB gzip).
+- `npm run build` — clean (240.23 kB JS / 75.34 kB gzip).
 - **Real-browser playtest, 8 Dec 2026 17:10–17:12 WIB** (cloud
   browser, live site): a full duel was played end to end — ban, 5
   alternating picks, timer running 1:30 → 1:24, live score changing
@@ -162,52 +176,64 @@ strong draft scores higher than a weak one and higher than the mean of
 **Method.** `src/engine/calibration.test.ts` (Vitest) plays 10,000
 seeded duels per batch through `playDuel` (`src/engine/duel.ts`) —
 the same code path as the live game, minus the human — with seeds
-1–10,000. Generated 8 December 2026. Full tables:
-[`CALIBRATION.md`](./CALIBRATION.md). Scoring formula and hero roster
-unchanged (v1 weights).
+1–10,000. Generated 8 December 2026; re-run the same day after the
+ban-heuristic fix (see "What the calibration changed" below). Full
+tables: [`CALIBRATION.md`](./CALIBRATION.md). Scoring formula and
+hero roles/traits unchanged (v1 weights); two hero display names
+renamed (Vex → Ryn, Milo → Wren).
 
 ### Batch A — Greedy vs greedy (both sides use the AI drafter)
 
 | Metric | Player side | AI side |
 |---|---:|---:|
-| Wins | 5,660 (56.6%) | 3,659 (36.6%) |
-| Draws | 681 (6.8%) | — |
-| Total score — mean | 75.62 | 72.14 |
-| Total score — median | 75.00 | 71.00 |
-| Total score — min / max | 47 / 103 | 32 / 101 |
-| Total score — stddev | 8.66 | 9.43 |
-| Mean synergy / counter / balance / duplicate | 32.62 / 0.01 / 43.01 / −0.01 | 30.05 / −0.01 / 42.28 / −0.19 |
+| Wins | 5,389 (53.9%) | 3,727 (37.3%) |
+| Draws | 884 (8.8%) | — |
+| Total score — mean | 73.69 | 71.12 |
+| Total score — median | 73.00 | 71.00 |
+| Total score — min / max | 46 / 101 | 32 / 101 |
+| Total score — stddev | 8.24 | 9.12 |
+| Mean synergy / counter / balance / duplicate | 30.57 / −0.00 / 43.16 / −0.02 | 29.06 / 0.00 / 42.32 / −0.26 |
 
 Both sides use the identical engine, so the gap between their means
-(3.48 points) measures the **first-pick edge only**. The duel is
-balanced when both sides draft well: the player wins 56.6% going
+(2.57 points) measures the **first-pick edge only**. The duel is
+balanced when both sides draft well: the player wins 53.9% going
 first, and both sides win more than 30% of duels.
 
 ### Batch B — Random vs greedy (random ban + random picks vs the AI)
 
 | Metric | Player side | AI side |
 |---|---:|---:|
-| Wins | 3,645 (36.4%) | 5,805 (58.1%) |
-| Draws | 550 (5.5%) | — |
-| Total score — mean | 63.20 | 67.30 |
+| Wins | 3,642 (36.4%) | 5,734 (57.3%) |
+| Draws | 624 (6.2%) | — |
+| Total score — mean | 62.38 | 66.21 |
 | Total score — median | 63.00 | 67.00 |
-| Total score — min / max | 18 / 103 | 24 / 103 |
-| Total score — stddev | 11.36 | 10.21 |
-| Mean synergy / counter / balance / duplicate | 25.01 / −0.26 / 39.25 / −0.80 | 27.43 / 0.26 / 40.33 / −0.72 |
+| Total score — min / max | 18 / 101 | 24 / 101 |
+| Total score — stddev | 11.06 | 9.83 |
+| Mean synergy / counter / balance / duplicate | 24.22 / −0.24 / 39.23 / −0.83 | 26.22 / 0.24 / 40.46 / −0.70 |
 
-The AI beats a random drafter clearly — 58.1% wins and a +4.10 mean
+The AI beats a random drafter clearly — 57.3% wins and a +3.83 mean
 edge — so it is a real opponent, not a coin flip. The skill signal a
 human has to chase is the gap between the two batches: a greedy
-drafter averages 75.62, a random one 63.20, a **~12.4-point** gap,
-driven mostly by synergy (+7.6) and balance (+3.8).
+drafter averages 73.69, a random one 62.38, a **~11.3-point** gap,
+driven mostly by synergy (+6.4) and balance (+3.9).
 
 ### What the calibration changed
 
-**Nothing.** No scoring weight, hero, or trait was changed as a result
-of this run — the v1 weights stay as-is. The run's job was to confirm
-the design (balanced when both sides draft well; the AI is a credible
-opponent; drafting skill is rewarded) and to record a baseline. If
-weights ever change, the calibration is re-run and the new numbers are
+**The ban heuristic — not the weights.** The first calibration run
+(8 Dec 2026, morning) used a seeded-random AI ban: at ban time every
+hero scored identically under the greedy evaluator, so the ban could
+not target anything. An independent audit caught this, and the ban
+was reimplemented the same day as a real heuristic (synergy
+potential, §5). The calibration was re-run with the targeted ban;
+the numbers above are from that second run. The targeted ban
+narrowed both gaps slightly (first-pick edge 3.48 → 2.57; AI-vs-random
+edge 4.10 → 3.83) because both sides' bans now deny high-potential
+heroes — but the conclusions are unchanged: the duel is balanced
+when both sides draft well, the AI is a credible opponent, and
+drafting skill is rewarded. **No scoring weight was changed** — the
+v1 weights stay as-is — and no hero's role or traits changed; only
+two display names were renamed (Vex → Ryn, Milo → Wren). If weights
+ever change, the calibration is re-run and the new numbers are
 recorded here — weights are never tuned from a single duel or tuned
 silently.
 
@@ -245,7 +271,7 @@ silently.
 git clone https://github.com/abditjikahuripan/pentadraft
 cd pentadraft
 npm install
-npm test        # 37 tests, incl. the 10,000-duel calibration
+npm test        # 43 tests, incl. the 10,000-duel calibration
 npm run build   # production build (dist/)
 ```
 

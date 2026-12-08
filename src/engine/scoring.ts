@@ -15,7 +15,7 @@
  * - duplicatePenalty: −8 per hero beyond the second in the same role.
  *
  * These weights are the v1 starting point. They are tuned only from
- * real calibration data (10,000 AI-vs-AI simulations, Jan 2027) and
+ * real calibration data (10,000 AI-vs-AI simulations, 8 Dec 2026) and
  * every change is recorded in the README — never guessed silently.
  */
 import type { Hero, Role } from '../shared/heroes';

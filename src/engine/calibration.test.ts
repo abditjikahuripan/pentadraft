@@ -14,14 +14,16 @@
  *      credible opponent instead of a coin flip.
  *
  * The test asserts those two properties and writes the full numbers to
- * CALIBRATION.md at the project root, so the methodology write-up can
- * quote real, reproducible figures instead of guesses.
+ * CALIBRATION.md at the project root — but only when the numbers
+ * actually change, so a plain test run does not dirty the working tree
+ * with a new timestamp. The methodology write-up can then quote real,
+ * reproducible figures instead of guesses.
  *
  * Deterministic: same seeds always give the same numbers. Slow on
  * purpose (~20,000 full duels) — the per-test timeout is generous.
  */
 import { describe, expect, it } from 'vitest';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { playDuel, greedyStrategy, randomStrategy, randomBan } from './duel';
 import type { ScoreBreakdown } from './scoring';
@@ -131,7 +133,9 @@ function renderMarkdown(greedy: BatchResult, random: BatchResult, generatedAt: s
 
 Generated: ${generatedAt} · Method: \`src/engine/calibration.test.ts\` (Vitest) ·
 seeded \`playDuel\` from \`src/engine/duel.ts\`, seeds 1–10,000 · Scoring formula
-and hero roster unchanged (v1 weights).
+and hero roles/traits unchanged (v1 weights); two hero display names
+renamed 8 Dec 2026 (Vex → Ryn, Milo → Wren) for originality — mechanics
+identical.
 
 ## Batch A — Greedy vs greedy (both sides use the AI drafter)
 
@@ -176,7 +180,20 @@ describe('calibration — 10,000 duels', () => {
       expect(greedy.winsAi / DUELS).toBeGreaterThan(0.3);
 
       const md = renderMarkdown(greedy, random, new Date().toISOString());
-      writeFileSync(resolve(process.cwd(), 'CALIBRATION.md'), md);
+      const outPath = resolve(process.cwd(), 'CALIBRATION.md');
+      // Only rewrite the file when the numbers change — the timestamp
+      // alone must not dirty the working tree on every test run.
+      const stripTimestamp = (text: string) =>
+        text.replace(/Generated: [^·]+·/, 'Generated: ·');
+      let existing = '';
+      try {
+        existing = readFileSync(outPath, 'utf8');
+      } catch {
+        // No previous file — write it below.
+      }
+      if (existing === '' || stripTimestamp(existing) !== stripTimestamp(md)) {
+        writeFileSync(outPath, md);
+      }
       console.log(
         `\nCalibration: greedy-vs-greedy player ${pct(greedy.winsMe, DUELS)}% / AI ${pct(greedy.winsAi, DUELS)}% / draw ${pct(greedy.draws, DUELS)}% (means ${fmt(greedy.my.mean)} vs ${fmt(greedy.ai.mean)}); ` +
           `random-vs-greedy player ${pct(random.winsMe, DUELS)}% / AI ${pct(random.winsAi, DUELS)}% / draw ${pct(random.draws, DUELS)}% (means ${fmt(random.my.mean)} vs ${fmt(random.ai.mean)})`,

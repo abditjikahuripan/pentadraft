@@ -24,6 +24,28 @@ export interface LeaderboardEntry {
 export const LEADERBOARD_KEY = 'pentadraft-leaderboard-v1';
 export const MAX_ENTRIES = 10;
 
+const VALID_RESULTS: readonly string[] = ['WIN', 'LOSS', 'DRAW'];
+
+/**
+ * Full-field validation for one stored entry. localStorage is
+ * user-writable, so anything in it may be malformed or tampered
+ * with — an entry missing a field must be dropped, never rendered.
+ */
+function isValidEntry(e: unknown): e is LeaderboardEntry {
+  if (typeof e !== 'object' || e === null) return false;
+  const v = e as Record<string, unknown>;
+  return (
+    typeof v.name === 'string' &&
+    typeof v.score === 'number' &&
+    typeof v.result === 'string' &&
+    VALID_RESULTS.includes(v.result) &&
+    typeof v.myScore === 'number' &&
+    typeof v.aiScore === 'number' &&
+    typeof v.date === 'string' &&
+    typeof v.seed === 'number'
+  );
+}
+
 let memoryEntries: LeaderboardEntry[] | null = null;
 
 function storageAvailable(): boolean {
@@ -41,13 +63,7 @@ export function loadEntries(): LeaderboardEntry[] {
       if (!raw) return [];
       const parsed: unknown = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(
-        (e): e is LeaderboardEntry =>
-          typeof e === 'object' &&
-          e !== null &&
-          typeof (e as LeaderboardEntry).name === 'string' &&
-          typeof (e as LeaderboardEntry).score === 'number',
-      );
+      return parsed.filter(isValidEntry);
     } catch {
       return [];
     }

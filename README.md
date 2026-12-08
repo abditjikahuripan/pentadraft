@@ -38,9 +38,11 @@ total = synergy + counter + balance − duplicate penalty
 
 The AI drafter uses this same public engine — greedy pick with a small
 seeded jitter among near-ties, so every duel is reproducible from the
-seed shown on the result screen. Over 50 seeded duels the greedy AI
-outscores a random drafter and wins the majority of duels (see
-`src/engine/ai.test.ts`).
+seed shown on the result screen. Its ban is targeted, not random: it
+denies a hero with the highest synergy potential against the pool
+(see `src/engine/ai.ts` — `banValue`). Over 200 seeded duels the
+greedy AI outscores a random drafter and wins the majority of duels
+(see `src/engine/ai.test.ts`).
 
 ## Originality
 
@@ -64,7 +66,7 @@ hackathon submission guidance encourages).
 ```bash
 npm install
 npm run dev      # dev server
-npm test         # unit + UI flow tests (Vitest) — 35 tests, all passing
+npm test         # unit + UI flow tests (Vitest) — 43 tests, all passing
 npm run typecheck
 npm run lint     # 0 warnings, 0 errors
 npm run build    # production build (dist/)
@@ -72,15 +74,19 @@ npm run build    # production build (dist/)
 
 ## Verification (8 Dec 2026, VM)
 
-- `npm test` — **35/35 pass** (8 scoring, 7 draft, 9 AI, 4 duel
-  simulation, 4 leaderboard, 3 UI flow incl. full duel + timeout path).
+- `npm test` — **43/43 pass** (8 scoring, 7 draft, 11 AI, 4 duel
+  simulation, 5 leaderboard, 4 UI flow, 3 leaderboard-table
+  rendering, 1 calibration).
 - `npm run typecheck` — clean. `npm run lint` — 0 warnings, 0 errors.
 - `npm run build` — clean.
 - Static serve of `dist/` — `index.html`, CSS, and JS all HTTP 200 with
   the correct title.
-- **Not yet verified:** a real click-through in an actual browser (no
-  headless browser is available in this VM; the UI flow is covered by
-  jsdom tests instead). To be checked at GitHub Pages deploy time.
+- **Real-browser playtest — done 8 Dec 2026 17:10–17:12 WIB** (cloud
+  browser, live site): a full duel played end to end — ban, 5
+  alternating picks, timer running 1:30 → 1:24, live score changing
+  (13 vs 17 mid-draft), result YOU WIN 42–40 with the transparent
+  breakdown, leaderboard save / clear / play-again all working. No
+  functional bugs found. See `PROGRESS.md` for the full record.
 
 ## Project layout
 
@@ -108,19 +114,23 @@ The weights in `src/engine/scoring.ts` are the starting point. They are
 tuned **only** from real calibration data, and every change is recorded
 here — never tuned silently.
 
-Calibration ran **8 Dec 2026** (pulled forward from Jan 2027):
+Calibration ran **8 Dec 2026** (pulled forward from Jan 2027;
+re-run the same day after the AI ban was changed from seeded-random
+to a targeted synergy-potential heuristic — see `METHODOLOGY.md` §7):
 `src/engine/calibration.test.ts`, 10,000 seeded duels per batch, full
 numbers in [`CALIBRATION.md`](./CALIBRATION.md):
 
 - **Greedy vs greedy** (both sides use the AI drafter): player wins
-  56.6%, AI 36.6%, draws 6.8%; mean totals 75.62 vs 72.14 — a small
+  53.9%, AI 37.3%, draws 8.8%; mean totals 73.69 vs 71.12 — a small
   first-pick edge, the duel is balanced when both sides draft well.
-- **Random vs greedy**: AI wins 58.1%, random player 36.4%, draws 5.5%;
-  mean totals 67.30 vs 63.20 — the AI is a real opponent, not a coin
-  flip. A greedy human gains ~12 points over a random one (75.62 vs
-  63.20 mean), which is the skill signal the game rewards.
+- **Random vs greedy**: AI wins 57.3%, random player 36.4%, draws 6.2%;
+  mean totals 66.21 vs 62.38 — the AI is a real opponent, not a coin
+  flip. A greedy human gains ~11.3 points over a random one (73.69 vs
+  62.38 mean), which is the skill signal the game rewards.
 
 No weight changes were made from this run — v1 weights stay as-is.
+Two hero display names were renamed for originality (Vex → Ryn,
+Milo → Wren); no role or trait changed.
 
 ## Still to do before submission
 

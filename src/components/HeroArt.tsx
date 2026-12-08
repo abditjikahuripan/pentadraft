@@ -33,7 +33,7 @@ function Glyph({ id }: { id: string }): JSX.Element {
           <polygon points="10,28 24,40 38,28 38,36 24,48 10,36" fill={CREAM} />
         </>
       );
-    case 'vex': // twin crossed blades
+    case 'ryn': // twin crossed blades
       return (
         <g stroke={CREAM} strokeWidth={4.5} strokeLinecap="round">
           <line x1="12" y1="10" x2="36" y2="38" />
@@ -61,7 +61,7 @@ function Glyph({ id }: { id: string }): JSX.Element {
           strokeLinejoin="round"
         />
       );
-    case 'milo': // mend cross
+    case 'wren': // mend cross
       return (
         <>
           <rect x="20" y="8" width="8" height="32" fill={CREAM} />

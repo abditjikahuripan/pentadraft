@@ -10,9 +10,10 @@ exactly what was used and for what — it is also the basis of the
 
 ## WebStorm (JetBrains IDE) — the primary IDE
 
-- **Role:** the only IDE used for this project, from the first commit.
-  All code in this repo was written, refactored, debugged, and tested
-  from WebStorm.
+- **Role:** the only IDE used for this project, from the first code
+  commit (`efc723e` — the initial commit `25b98e3` contained only
+  `LICENSE` + `README.md`). All code in this repo was written,
+  refactored, debugged, and tested from WebStorm.
 - **Evidence in this repo:**
   - `.idea/` — module file, run configurations (`Dev`, `Test`,
     `Build`), code style (2-space indent, single quotes), VCS mapping.

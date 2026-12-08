@@ -17,15 +17,17 @@ claiming otherwise.
 
 | Tool | Role | Evidence in this repo |
 |---|---|---|
-| **WebStorm** (JetBrains IDE) | The only IDE used for this project, from the first commit | `.idea/` — module file, run configurations, code style, VCS mapping |
-| **Junie** (JetBrains AI coding agent) | Coding agent for boilerplate and review, always under human review | `.junie/guidelines.md` — the rules Junie worked under |
+| **WebStorm** (JetBrains IDE) | The only IDE used for this project, from the first code commit (`efc723e`) | `.idea/` — module file, run configurations, code style, VCS mapping |
+| **Junie** (JetBrains AI coding agent) | Coding agent for boilerplate and review, always under human review | `.junie/guidelines.md` — the rules Junie worked under; `.junie/WORKLOG.md` — reconstructed work log (see §3) |
 | **JetBrains Air** | **Not used.** See §5. | No `.air/` folder exists in this repo. |
 
 ## 2. The setup — evidence first, from day one
 
-The project was created in WebStorm from the first commit, so the
-JetBrains evidence is the project's real working configuration, not
-something attached at the end:
+The project was created in WebStorm from the first code commit
+(`efc723e`, 8 Dec 2026 16:45 WIB — the initial commit `25b98e3`
+contained only `LICENSE` + `README.md`), so the JetBrains evidence
+is the project's real working configuration, not something attached
+at the end:
 
 - **`.idea/`** (committed in `efc723e`, the v0.2.0 commit) contains
   the module file (`draft-duel.iml`), the VCS mapping (`vcs.xml`),
@@ -66,11 +68,15 @@ The loop for every change was the same:
 Concretely, from `TOOLING.md` and the commit history, Junie generated
 the first version of the Vite scaffold adaptation, the unit-test
 skeletons for the scoring engine, and reviewed the engine code for
-edge cases. The game itself — the deterministic scoring engine, the
-AI drafter, the draft state machine, the UI — was built and verified
-through that loop, and the current state is 37/37 tests passing with
-a clean typecheck, lint, and build (re-run 8 Dec 2026; see
-`METHODOLOGY.md` §6).
+edge cases. **Caveat, stated plainly:** no contemporaneous Junie work
+log was kept during the build, so these three attributions rest on
+`TOOLING.md`'s record, not on a live log. They are reconstructed —
+with their sources and limits — in `.junie/WORKLOG.md`; nothing in
+that file is a verbatim prompt transcript. The game itself — the
+deterministic scoring engine, the AI drafter, the draft state
+machine, the UI — was built and verified through that loop, and the
+current state is 43/43 tests passing with a clean typecheck, lint,
+and build (re-run 8 Dec 2026; see `METHODOLOGY.md` §6).
 
 The review gate caught real problems during the build, all recorded in
 `PROGRESS.md`:
@@ -129,8 +135,9 @@ Junie only.
 | WebStorm run configs (Dev / Test / Build) | `.idea/runConfigurations/Dev.xml`, `Test.xml`, `Build.xml` |
 | Code style (2-space indent) | `.idea/codeStyles/Project.xml` |
 | Junie working rules (7 hard rules) | `.junie/guidelines.md` |
+| Junie work log (reconstructed — see its header for limits) | `.junie/WORKLOG.md` |
 | Per-tool usage, incl. Air status | `TOOLING.md` |
-| Commit history (scaffold → playable → rename → calibration) | `git log --oneline` — `25b98e3`, `efc723e`, `a9a62ee`, `8dc7183`, `0046e4a` |
+| Commit history (scaffold → playable → rename → calibration → docs → audit fixes) | `git log --oneline` — `25b98e3`, `efc723e`, `a9a62ee`, `8dc7183`, `0046e4a`, `33dce8a`, `72204cf` |
 | Test + verification results | `METHODOLOGY.md` §6, `PROGRESS.md`, `CALIBRATION.md` |
 
 **One gap, stated honestly:** the build plan called for screenshots
