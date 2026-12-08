@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+# NOTE: .idea is intentionally NOT ignored — the Cloud9 x JetBrains
+# hackathon requires proof of JetBrains tool usage, and its submission
+# guidance explicitly encourages committing .idea / .junie / .air.
+# Only user-specific local files inside .idea stay out of git.
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources*/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

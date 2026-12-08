@@ -1,0 +1,637 @@
+/**
+ * DRAFT DUEL — game styles.
+ *
+ * Warm dark "booth arena" theme: charcoal panels, cream text, gold
+ * accents, solid role colours. No gradients — the concept explicitly
+ * rejects the generic purple-blue gradient look.
+ */
+:root {
+  --bg: #171310;
+  --panel: #221c17;
+  --panel-2: #2a231c;
+  --card: #2e2620;
+  --border: #453a2e;
+  --text: #f2ead9;
+  --muted: #b9a98f;
+  --accent: #e8a33d;
+  --accent-text: #171310;
+  --good: #58b368;
+  --bad: #d9534f;
+  --radius: 12px;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.screen {
+  padding-top: 24px;
+}
+
+.kicker {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+h2 {
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.tagline {
+  font-size: 20px;
+  color: var(--accent);
+  margin: 0 0 16px;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 0 20px;
+}
+
+.fine-print {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+
+.how-to {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px 16px 40px;
+  max-width: 640px;
+  margin: 0 0 16px;
+}
+
+.how-to li {
+  margin: 6px 0;
+}
+
+.formula-box {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  max-width: 640px;
+  margin: 0 0 20px;
+}
+
+.formula-box code {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.formula-box p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 0;
+}
+
+.btn {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:hover {
+  background: #f2b45c;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.best-line {
+  color: var(--muted);
+  margin: 16px 0 0;
+}
+
+/* --- Duel header: timer + turn --- */
+
+.duel-header {
+  margin-bottom: 16px;
+}
+
+.timer {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.timer-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.timer strong {
+  font-family: var(--mono);
+  font-size: 32px;
+  color: var(--text);
+}
+
+.timer-low strong {
+  color: var(--bad);
+}
+
+.timer-bar {
+  height: 10px;
+  background: #3a2f24;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.timer-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+
+.timer-bar-fill.timer-low {
+  background: var(--bad);
+}
+
+.turn-line {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.ai-note {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* --- Teams --- */
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.team-block {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.live-score {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.team-slots {
+  display: flex;
+  gap: 8px;
+}
+
+.team-slot {
+  width: 60px;
+  min-height: 76px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.team-slot.empty {
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.team-slot.filled {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+
+.slot-name {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.team-names {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+/* --- Hero grid + cards --- */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 12px;
+}
+
+.hero-card {
+  font-family: var(--sans);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: left;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+button.hero-card {
+  cursor: pointer;
+}
+
+button.hero-card:hover {
+  border-color: var(--accent);
+}
+
+.hero-card.highlight {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+
+.hero-art {
+  position: relative;
+  align-self: center;
+}
+
+.card-flag {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.flag-mine {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.flag-ai {
+  background: var(--bad);
+  color: #fff;
+}
+
+.flag-banned {
+  background: #555;
+  color: #eee;
+}
+
+.hero-name {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.hero-role {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.hero-traits {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.trait-pill {
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1px 7px;
+  color: var(--muted);
+}
+
+.hero-blurb {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.hero-card.state-mine {
+  border-color: var(--accent);
+  background: #3a2f1c;
+}
+
+.hero-card.state-opponent {
+  opacity: 0.75;
+  border-color: var(--bad);
+}
+
+.hero-card.state-banned {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.hero-card.state-disabled {
+  opacity: 0.6;
+}
+
+/* --- Score breakdown --- */
+
+.score-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 8px 0 20px;
+}
+
+.score-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 92px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.score-label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.score-bar-track {
+  height: 10px;
+  background: #3a2f24;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.score-bar-fill.negative {
+  background: var(--bad);
+}
+
+.score-bar-fill.zero {
+  background: transparent;
+}
+
+.score-value {
+  font-family: var(--mono);
+  font-weight: 700;
+  text-align: right;
+}
+
+.score-note {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: -4px;
+}
+
+.score-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.verdict {
+  font-size: 44px;
+  margin: 0 0 8px;
+}
+
+.verdict-win {
+  color: var(--good);
+}
+
+.verdict-loss {
+  color: var(--bad);
+}
+
+.verdict-draw {
+  color: var(--accent);
+}
+
+.save-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 0 0 8px;
+}
+
+.save-row label {
+  font-weight: 600;
+}
+
+.save-row input {
+  font-family: var(--sans);
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  width: 160px;
+}
+
+.save-row input:disabled {
+  opacity: 0.6;
+}
+
+/* --- Leaderboard --- */
+
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.board-table th,
+.board-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.board-table th {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.board-detail {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board-empty {
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.result-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.result-win {
+  background: var(--good);
+  color: #0c1a0e;
+}
+
+.result-loss {
+  background: var(--bad);
+  color: #fff;
+}
+
+.result-draw {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.game-footer {
+  margin-top: auto;
+  padding-top: 32px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  .verdict {
+    font-size: 34px;
+  }
+
+  .teams,
+  .score-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+
+  .score-row {
+    grid-template-columns: 80px 1fr 40px;
+  }
+}

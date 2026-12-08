@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptSettings">
+    <option name="languageLevel" value="ES2023" />
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="Node 24" project-jdk-type="JavaScript" />
+  <component name="TypeScriptCompiler">
+    <option name="typeScriptCompilerParams" value="" />
+    <option name="useConfig" value="true" />
+  </component>
+</project>
