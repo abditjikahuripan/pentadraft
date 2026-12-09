@@ -49,8 +49,13 @@ function Glyph({ id }: { id: string }): JSX.Element {
           <polygon points="30,8 42,8 42,20" fill={CREAM} />
         </>
       );
-    case 'lyra': // crescent moon
-      return <path d="M31 5 A19 19 0 1 0 31 43 A15 15 0 1 1 31 5 Z" fill={CREAM} />;
+    case 'lyra': // crescent moon — outer arc left (r=19 semicircle),
+      // inner arc same side with r=26.56 so it bites INTO the disc.
+      // (Old path used r=15: chord 38px forces min radius 19, so the
+      // inner arc traced the SAME semicircle as the outer one -> zero
+      // area, nothing rendered. Inner arc MUST be >= 19 AND stay on the
+      // left side; routing it right would make a leaf/blob, not a moon.)
+      return <path d="M31 5 A19 19 0 1 0 31 43 A26.56 26.56 0 0 1 31 5 Z" fill={CREAM} />;
     case 'sable': // hex ring
       return (
         <polygon
